@@ -1,0 +1,51 @@
+# EC2 List 配置檔案範例
+# 複製此檔案為 config.yaml 並修改設定
+
+# 基本設定
+settings:
+  currency: "USD"           # 幣種
+  discount: "15%"           # 折扣
+  supplier: "供應商"       # 供應商
+  category: "网站机房维护费"  # 三級科目
+  org: "IM"                 # 組織/部門代號
+
+# Excel 輸出設定
+excel:
+  output_dir: "./out"       # 輸出目錄
+  # 檔名格式: {org}{account_id}-{datetime}.xlsx
+  # datetime 格式: YYYYMMDDHHmm (例如: 202512171539)
+  filename_prefix: ""       # 自訂檔名前綴，留空則使用 org + account_id
+  # 輸出語言: en (英文), zh-TW (正體中文), zh-CN (簡體中文)
+  language: "zh-CN"
+
+# 區域映射（AWS 區域代碼 -> 城市名稱）
+region_mapping:
+  ap-east-1: "Hong Kong"
+  ap-southeast-1: "Singapore"
+  ap-northeast-1: "Tokyo"
+  ap-northeast-2: "Seoul"
+  ap-northeast-3: "Osaka"
+  # 可自行新增其他區域...
+
+# AWS 區域全名映射（用於 Pricing API 查詢）
+aws_region_full_name:
+  us-east-1: "US East (N. Virginia)"
+  us-west-1: "US West (N. California)"
+  us-west-2: "US West (Oregon)"
+  ap-east-1: "Asia Pacific (Hong Kong)"
+  ap-southeast-1: "Asia Pacific (Singapore)"
+  ap-southeast-2: "Asia Pacific (Sydney)"
+  ap-northeast-1: "Asia Pacific (Tokyo)"
+  ap-northeast-2: "Asia Pacific (Seoul)"
+  ap-northeast-3: "Asia Pacific (Osaka)"
+  eu-west-1: "EU (Ireland)"
+  eu-central-1: "EU (Frankfurt)"
+  # 可自行新增其他區域...
+
+# 要查詢的 AWS 區域列表
+regions:
+  - "ap-east-1"
+  - "ap-northeast-2"
+  - "ap-southeast-1"
+  - "ap-northeast-1"
+  # 可自行新增或移除區域...
